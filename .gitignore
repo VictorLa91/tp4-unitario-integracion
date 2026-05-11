@@ -54,3 +54,5 @@ out/
 ##############################
 *.log
 unit-test/
+
+springboot-crud/

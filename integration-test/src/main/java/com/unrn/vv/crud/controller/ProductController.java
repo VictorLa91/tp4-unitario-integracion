@@ -1,17 +1,12 @@
 package com.unrn.vv.crud.controller;
 
-import lombok.extern.log4j.Log4j;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.unrn.vv.crud.entity.Product;
 import com.unrn.vv.crud.service.ProductService;
 
-import java.net.URI;
 import java.util.List;
 
 import javax.servlet.http.HttpServletResponse;
@@ -25,12 +20,11 @@ public class ProductController {
 
     @PostMapping
     public Product addProduct(@RequestBody Product product, HttpServletResponse response) {
-        
+
         product = service.saveProduct(product);
         response.setStatus(HttpServletResponse.SC_CREATED);
         return product;
     }
-
 
     @GetMapping
     public List<Product> findAllProducts(HttpServletResponse response) {

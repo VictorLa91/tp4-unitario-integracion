@@ -8,6 +8,8 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.ManyToOne;
+import javax.persistence.JoinColumn;
 
 @Data
 @AllArgsConstructor
@@ -22,6 +24,17 @@ public class Product {
     private String name;
     private int quantity;
     private double price;
+
+    @ManyToOne
+    @JoinColumn(name = "proveedor_id")
+    private Proveedor proveedor;
+
+    public Product(String name, int quantity, double price, Proveedor proveedor) {
+        this.name = name;
+        this.quantity = quantity;
+        this.price = price;
+        this.proveedor = proveedor;
+    }
 
     public Product(String name, int quantity, double price) {
         this.name = name;

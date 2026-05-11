@@ -2,7 +2,6 @@ package com.unrn.vv.crud.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.unrn.vv.crud.entity.Product;
 import com.unrn.vv.crud.repository.ProductRepository;
 
@@ -10,6 +9,7 @@ import java.util.List;
 
 @Service
 public class ProductService {
+
     @Autowired
     private ProductRepository repository;
 
@@ -38,13 +38,14 @@ public class ProductService {
         return "product removed !! " + id;
     }
 
-    public Product updateProduct(int productId,Product product) {
+    public Product updateProduct(int productId, Product product) {
         Product existingProduct = repository.findById(productId).orElse(null);
-        existingProduct.setName(product.getName());
-        existingProduct.setQuantity(product.getQuantity());
-        existingProduct.setPrice(product.getPrice());
-        return repository.save(existingProduct);
+        if (existingProduct != null) {
+            existingProduct.setName(product.getName());
+            existingProduct.setQuantity(product.getQuantity());
+            existingProduct.setPrice(product.getPrice());
+            return repository.save(existingProduct);
+        }
+        return null;
     }
-
-
 }
